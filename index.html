@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Midnight Rooftop Surprise</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Pacifico&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- layered night background -->
+  <div class="bg-gradient"></div>
+  <div class="bg-stars"></div>
+  <div class="bg-buildings"></div>
+
+  <!-- small shooting star layer -->
+  <div class="meteor-layer"></div>
+
+  <!-- floating hint -->
+  <div id="scrollHint" class="scroll-hint">
+    scroll a little
+    <span class="scroll-hint-arrow">▼</span>
+  </div>
+
+  <main class="page">
+    <!-- header / hero -->
+    <header class="hero">
+      <div class="moon-orbit">
+        <div class="moon"></div>
+        <div class="orbit orbit-1"></div>
+        <div class="orbit orbit-2"></div>
+      </div>
+      <div class="hero-text">
+        <h1 class="hero-title">Midnight Rooftop Surprise</h1>
+        <p class="hero-subtitle">
+          the city is asleep, but one tiny secret is still awake for you
+        </p>
+      </div>
+    </header>
+
+    <!-- steps section -->
+    <section class="steps" id="steps">
+      <h2 class="section-heading">unlock the neon notes</h2>
+      <p class="section-subtext">
+        tap the cards in order & follow the chaos
+      </p>
+
+      <div class="card-grid">
+        <button id="card1" class="step-card">
+          <span class="step-number">01</span>
+          <span class="step-icon">✉️</span>
+          <span class="step-label">first spark</span>
+        </button>
+
+        <button id="card2" class="step-card locked">
+          <span class="step-number">02</span>
+          <span class="step-icon">🪄</span>
+          <span class="step-label">small trick</span>
+        </button>
+
+        <button id="card3" class="step-card locked">
+          <span class="step-number">03</span>
+          <span class="step-icon">🤫</span>
+          <span class="step-label">tiny dare</span>
+        </button>
+
+        <button id="card4" class="step-card locked">
+          <span class="step-number">04</span>
+          <span class="step-icon">💌</span>
+          <span class="step-label">real reason</span>
+        </button>
+      </div>
+
+      <div id="messagePanel" class="message-panel hidden">
+        <div class="message-bubble">
+          <p id="messageText"></p>
+        </div>
+        <button id="nextMessage" class="primary-btn">ok, next</button>
+      </div>
+    </section>
+
+    <!-- final confession -->
+    <section id="finalScene" class="final-scene hidden">
+      <div class="final-card">
+        <h3>so here’s the secret</h3>
+        <p>
+          this whole weird little rooftop, the fake magic, the tiny dares — it
+          was all just an excuse to say something simple.
+        </p>
+        <p>
+          you make the night feel less heavy and a lot more like home. and that
+          might be the most honest thing on this page.
+        </p>
+        <div class="final-heart">❤</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
