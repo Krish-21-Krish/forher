@@ -1,105 +1,207 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Midnight Rooftop Surprise</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Pacifico&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A special interactive birthday celebration with a rooftop starry night theme">
+  <meta property="og:title" content="Happy 20th Birthday">
+  <meta property="og:description" content="A magical rooftop birthday experience">
+  <meta property="og:type" content="website">
+
+  <title>Happy 20th Birthday ✨</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- layered night background -->
-  <div class="bg-gradient"></div>
-  <div class="bg-stars"></div>
-  <div class="bg-buildings"></div>
 
-  <!-- small shooting star layer -->
-  <div class="meteor-layer"></div>
+  <!-- Birthday Splash Screen -->
+  <div id="splashScreen" class="splash-screen">
+    <!-- Confetti Container -->
+    <div class="confetti-container" id="confettiContainer"></div>
 
-  <!-- floating hint -->
-  <div id="scrollHint" class="scroll-hint">
-    scroll a little
-    <span class="scroll-hint-arrow">▼</span>
+    <div class="splash-content">
+      <!-- Cake with both visible from start -->
+      <div class="cake">
+        <div class="cake-layer layer-3"></div>
+        <div class="cake-layer layer-2"></div>
+        <div class="cake-layer layer-1"></div>
+        <div class="cake-top"></div>
+
+        <!-- Candle with number 20 -->
+        <div class="candle-group">
+          <div class="candle candle-2">
+            <div class="candle-number">2</div>
+            <div class="flame">
+              <div class="flame-inner"></div>
+            </div>
+          </div>
+          <div class="candle candle-0">
+            <div class="candle-number">0</div>
+            <div class="flame">
+              <div class="flame-inner"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Birthday text (visible from start) -->
+      <div class="birthday-text">
+        <h1 class="birthday-title">Happy Birthday! 🎉</h1>
+        <p class="birthday-subtitle" id="splashTimer">Get ready...</p>
+      </div>
+    </div>
   </div>
 
-  <main class="page">
-    <!-- header / hero -->
-    <header class="hero">
-      <div class="moon-orbit">
-        <div class="moon"></div>
-        <div class="orbit orbit-1"></div>
-        <div class="orbit orbit-2"></div>
+  <!-- Main Site Content -->
+  <div id="mainSite" class="main-site hidden">
+    <!-- Skip Navigation Link for Accessibility -->
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+    <!-- Fixed Birthday Cake Header -->
+    <header class="birthday-header" id="birthdayHeader">
+      <div class="mini-cake">
+        <div class="mini-cake-layer"></div>
+        <div class="mini-candle">
+          <div class="mini-flame"></div>
+        </div>
       </div>
-      <div class="hero-text">
-        <h1 class="hero-title">Midnight Rooftop Surprise</h1>
-        <p class="hero-subtitle">
-          the city is asleep, but one tiny secret is still awake for you
-        </p>
-      </div>
+      <span class="header-birthday-text">Happy 20th Birthday!</span>
     </header>
 
-    <!-- steps section -->
-    <section class="steps" id="steps">
-      <h2 class="section-heading">unlock the neon notes</h2>
-      <p class="section-subtext">
-        tap the cards in order & follow the chaos
-      </p>
+    <!-- Background Layers -->
+    <div class="bg-gradient"></div>
+    <div class="bg-stars"></div>
+    <div class="bg-buildings"></div>
+    <div class="meteor-layer" aria-hidden="true"></div>
 
-      <div class="card-grid">
-        <button id="card1" class="step-card">
-          <span class="step-number">01</span>
-          <span class="step-icon">✉️</span>
-          <span class="step-label">first spark</span>
-        </button>
-
-        <button id="card2" class="step-card locked">
-          <span class="step-number">02</span>
-          <span class="step-icon">🪄</span>
-          <span class="step-label">small trick</span>
-        </button>
-
-        <button id="card3" class="step-card locked">
-          <span class="step-number">03</span>
-          <span class="step-icon">🤫</span>
-          <span class="step-label">tiny dare</span>
-        </button>
-
-        <button id="card4" class="step-card locked">
-          <span class="step-number">04</span>
-          <span class="step-icon">💌</span>
-          <span class="step-label">real reason</span>
-        </button>
-      </div>
-
-      <div id="messagePanel" class="message-panel hidden">
-        <div class="message-bubble">
-          <p id="messageText"></p>
+    <!-- Main Content -->
+    <main class="page" id="mainContent">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="moon-orbit" aria-hidden="true">
+          <div class="moon"></div>
+          <div class="orbit orbit-1"></div>
+          <div class="orbit orbit-2"></div>
         </div>
-        <button id="nextMessage" class="primary-btn">ok, next</button>
-      </div>
-    </section>
+        <div class="hero-text">
+          <h2 class="hero-title">Happy Birthday Nathisha </h2>
+          <p class="hero-subtitle">
+            I just Wanted to wish someone Very Special to me on their Very Special Day.
+            I hope you have a magical 20th birthday filled with joy, laughter, and unforgettable moments.
+            Here's to a year ahead that's as wonderful as you are!
+          </p>
+        </div>
+      </section>
 
-    <!-- final confession -->
-    <section id="finalScene" class="final-scene hidden">
-      <div class="final-card">
-        <h3>so here’s the secret</h3>
-        <p>
-          this whole weird little rooftop, the fake magic, the tiny dares — it
-          was all just an excuse to say something simple.
-        </p>
-        <p>
-          you make the night feel less heavy and a lot more like home. and that
-          might be the most honest thing on this page.
-        </p>
-        <div class="final-heart">❤</div>
-      </div>
-    </section>
-  </main>
+      <!-- Interactive Cards Section -->
+      <section class="steps-section">
+        <h3 class="section-heading">here's the deal</h3>
+        <p class="section-subtext">tap the cards in order & follow the chaos</p>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+        <div class="card-grid">
+          <button
+            id="card1"
+            class="step-card"
+            aria-label="Card 1: Click to reveal message"
+            data-card-index="0"
+          >
+            <span class="step-number">card 01</span>
+            <span class="step-icon" aria-hidden="true">🌙</span>
+            <span class="step-label">Start here</span>
+          </button>
+
+          <button
+            id="card2"
+            class="step-card locked"
+            aria-label="Card 2: Locked until card 1 is opened"
+            aria-disabled="true"
+            data-card-index="1"
+          >
+            <span class="step-number">card 02</span>
+            <span class="step-icon" aria-hidden="true">✨</span>
+            <span class="step-label">Then This</span>
+          </button>
+
+          <button
+            id="card3"
+            class="step-card locked"
+            aria-label="Card 3: Locked until card 2 is opened"
+            aria-disabled="true"
+            data-card-index="2"
+          >
+            <span class="step-number">card 03</span>
+            <span class="step-icon" aria-hidden="true">💫</span>
+            <span class="step-label">Careful You're gonna get tricked here</span>
+          </button>
+
+          <button
+            id="card4"
+            class="step-card locked"
+            aria-label="Card 4: Locked until card 3 is opened"
+            aria-disabled="true"
+            data-card-index="3"
+          >
+            <span class="step-number">card 04</span>
+            <span class="step-icon" aria-hidden="true">🌟</span>
+            <span class="step-label">Final One</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Final Scene (HIDDEN until all cards opened) -->
+      <section id="finalScene" class="final-scene hidden" role="region" aria-labelledby="finalHeading">
+        <div class="final-card">
+          <h3 id="finalHeading">Okay, Just a small Message</h3>
+          <p>
+            I Guess what You're Thinking rn.. I get it but hear me out.
+          </p>
+          <p>
+            You are an incredible person, and I feel so lucky to have you in my life. 
+            You are the Person i want to share all my special moments with, and today is definitely one of them.
+            Well this is just a small token of my affection and appreciation for you.
+            I hope this little surprise brings that beautiful smile to your face and you always manage to keep that smile no matter what.
+          </p>
+          <div class="final-heart" aria-hidden="true">💖</div>
+        </div>
+      </section>
+
+      <!-- Scroll Hint -->
+      <div id="scrollHint" class="scroll-hint" aria-hidden="true">
+        <span>scroll down</span>
+        <span class="scroll-hint-arrow">↓</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- Message Modal Popup -->
+  <div id="messageModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalMessage">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="modal-icon" aria-hidden="true">✨</span>
+      </div>
+      <div class="modal-body">
+        <p id="modalMessage" class="modal-text"></p>
+      </div>
+      <div class="modal-footer">
+        <p id="nextCardInstruction" class="next-instruction hidden"></p>
+        <button id="closeModal" class="modal-btn" aria-label="Close message and continue">
+          Got it! ✓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP Library with SRI -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" 
+          integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" 
+          crossorigin="anonymous" 
+          referrerpolicy="no-referrer"></script>
+
   <script src="script.js"></script>
 </body>
 </html>
